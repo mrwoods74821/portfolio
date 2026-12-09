@@ -120,15 +120,9 @@ body {
   opacity: 0.7;
 }
 
-/* solid dark closing section, like their post-feature content;
-   no raw gray showing where the scene ends */
-.end {
-  position: relative;
-  z-index: 1;
-  background: #1d1f22;
-  padding: 22vh 0 26vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.4em;
+/* the page ends exactly at the bottom of the rubble image: it is
+   anchored to the scene's bottom edge (scene 220.4vw tall), so no
+   gray strip can appear below it at any viewport width */
+.rubble {
+  bottom: 0;
 }

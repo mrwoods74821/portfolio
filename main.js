@@ -45,24 +45,38 @@
   update();
 })();
 
-// One-time courtesy scroll: the FIRST upward scroll deep on the page
-// glides to the top, then this feature switches off for good and
-// scrolling is completely free.
+// The visit starts at the bottom of the scene (on the rubble). The FIRST
+// scroll gesture glides all the way to the top, then this feature
+// switches off for good and scrolling is completely free.
 (function () {
-  const DURATION_MS = 450;
-  const IGNORE_JITTER = 2;
-  const ARM_ABOVE = 40;
-  let lastY = window.scrollY;
+  const DURATION_MS = 700;
   let off = false;
+  let userActed = false;
 
   const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function scrollToSceneBottom() {
+    if (!userActed) {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    }
+  }
+
+  function markUser(e) {
+    if (!userActed) userActed = true;
+    if (off) return;
+    if (e && e.type === "keydown") {
+      const nav = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+      if (!nav.includes(e.key)) return;
+    }
+    glideToTop();
+  }
+
   function cleanup() {
     off = true;
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("wheel", onWheel);
-    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("wheel", markUser);
+    window.removeEventListener("touchstart", markUser);
+    window.removeEventListener("keydown", markUser);
   }
 
   function glideToTop() {
@@ -82,26 +96,13 @@
     requestAnimationFrame(step);
   }
 
-  function onScroll() {
-    if (off) return;
-    const y = window.scrollY;
-    if (y < lastY - IGNORE_JITTER && lastY > ARM_ABOVE) glideToTop();
-    lastY = y;
-  }
+  window.addEventListener("wheel", markUser, { passive: true });
+  window.addEventListener("touchstart", markUser, { passive: true });
+  window.addEventListener("keydown", markUser);
 
-  function onWheel(e) {
-    if (off) return;
-    if (e.deltaY < 0 && window.scrollY > ARM_ABOVE) glideToTop();
-  }
-
-  function onKey(e) {
-    if (off) return;
-    if (["ArrowUp", "PageUp", "Home"].includes(e.key) && window.scrollY > ARM_ABOVE) {
-      glideToTop();
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("wheel", onWheel, { passive: true });
-  window.addEventListener("keydown", onKey);
+  // park at the bottom now, and again once every image has loaded
+  // (image load grows the page; only if the user hasn't grabbed scroll yet)
+  scrollToSceneBottom();
+  requestAnimationFrame(scrollToSceneBottom);
+  window.addEventListener("load", scrollToSceneBottom);
 })();
