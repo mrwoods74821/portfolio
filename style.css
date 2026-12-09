@@ -468,46 +468,35 @@ body {
       rgba(8, 10, 9, 0.7) 100%);
 }
 
-/* Video thumbnail rails: two fixed columns of YouTube thumbnails that
-   scroll vertically forever (left up, right down). Each track holds
-   the set twice and translates -50% for a seamless loop; the mask
-   fades thumbs out at the viewport top and bottom. Hover pauses the
-   track and enlarges the thumbnail; clicking opens the video. */
+/* Video thumbnail rails: two fixed side columns of YouTube thumbnails,
+   individually scrollable (wheel or drag over a column scrolls only
+   that column; overscroll-behavior keeps the page still). They sit in
+   the same side space as the deck panels, start below the hero, and
+   fade out at both ends via the mask. Hover enlarges a thumbnail;
+   clicking opens the video. */
 .rail {
   position: fixed;
-  top: 0;
-  bottom: 0;
+  top: 10vh;
+  bottom: 4vh;
   width: 170px;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
   -webkit-mask-image: linear-gradient(to bottom,
-      transparent 0%, #000 14%, #000 86%, transparent 100%);
+      transparent 0%, #000 12%, #000 92%, transparent 100%);
   mask-image: linear-gradient(to bottom,
-      transparent 0%, #000 14%, #000 86%, transparent 100%);
+      transparent 0%, #000 12%, #000 92%, transparent 100%);
+}
+.rail::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 .rail-left { left: 14px; }
 .rail-right { right: 14px; }
 .rail-track {
   display: flex;
   flex-direction: column;
-  animation: rail-up var(--dur, 90s) linear infinite;
-  will-change: transform;
-}
-.rail-right .rail-track {
-  animation-name: rail-down;
-}
-@keyframes rail-up {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-50%); }
-}
-@keyframes rail-down {
-  from { transform: translateY(-50%); }
-  to   { transform: translateY(0); }
-}
-/* pause while the visitor is inspecting a thumbnail */
-.rail-track:has(.rail-thumb:hover) {
-  animation-play-state: paused;
 }
 .rail-thumb {
   pointer-events: auto;

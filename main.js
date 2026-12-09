@@ -150,6 +150,7 @@
   const hero = document.querySelector(".hero");
   let ticking = false;
   let heroAppeared = false;
+  const railsEl = Array.prototype.slice.call(document.querySelectorAll(".rail"));
 
   function update() {
     ticking = false;
@@ -178,6 +179,13 @@
         hero.classList.add("reveal");
       }
     }
+    // rails fade out before the hero zone: near the top of the page the
+    // thumbnails disappear entirely, so nothing overlaps the PORTFOLIO
+    const railFade = Math.max(0, Math.min(1, (sy - innerHeight * 0.45) / (innerHeight * 0.4)));
+    railsEl.forEach(function (r) {
+      r.style.opacity = String(railFade);
+      r.style.pointerEvents = railFade > 0.05 ? "auto" : "none";
+    });
   }
 
   // the opening glide drives scrollTo itself and calls this back inside
