@@ -4,7 +4,7 @@
    every offset is designPx / 13 = vw. Layers lag scroll by
    data-speed in main.js.
    - gray page background
-   - images rendered monochrome (grayscale filter)
+   - full-color artwork (no filters)
    ============================================================ */
 
 :root {
@@ -59,7 +59,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(100%) contrast(1.08) brightness(1.02);
 }
 
 /* hero rides the top of the scene and fades on scroll */
