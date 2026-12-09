@@ -531,13 +531,6 @@ body {
   margin: 10vh auto 2vh;
   text-align: center;
 }
-.play-note {
-  text-align: center;
-  color: var(--ink);
-  opacity: 0.88;
-  margin: 0 auto 6px;
-  max-width: 780px;
-}
 .logos {
   list-style: none;
   display: flex;
@@ -553,11 +546,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ececec;
+  background: transparent;
   border-radius: 14px;
   padding: 16px 24px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease;
+}
+.logo-chip a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.logo-chip img.flip-white {
+  filter: brightness(0) invert(1);
 }
 .logo-chip:hover {
   transform: translateY(-4px) scale(1.04);
@@ -568,11 +570,8 @@ body {
   width: auto;
   display: block;
 }
-.logo-chip.dark {
-  background: #15171a;
-}
 .logo-text {
-  color: #1a1c1e;
+  color: #ffffff;
   font-weight: 700;
   font-size: 1.02rem;
   letter-spacing: 0.04em;
@@ -615,9 +614,7 @@ body {
   object-fit: cover;
   display: block;
 }
-.previews span {
-  display: block;
-  padding: 8px 10px;
-  font-size: 0.8rem;
-  line-height: 1.3;
+.logo-text a {
+  color: #ffffff;
+  text-decoration: none;
 }
