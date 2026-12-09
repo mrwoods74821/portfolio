@@ -43,21 +43,6 @@ body {
 }
 
 /* alias pinned at the very top of the page */
-.name-mark {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  padding: 1.6rem 2.2rem;
-  font-size: 1.05rem;
-  font-weight: 300;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
-}
-
 /* the scene holds the hero art (sky/structure/city) plus the flowing
    deck; its height comes from the deck content, and it sinks into the
    dark deck color right before the ground art takes over */
