@@ -80,9 +80,9 @@ body {
   width: 100%;
 }
 .art .rubble {
-  /* sits slightly lower than the canvas bottom; the excess clips at the
-     scene edge so the rubble top (and its seam with the wall) moves down */
-  bottom: -3.5vw;
+  /* sits lower than the canvas bottom; the page bottom is placed at
+     this image's real bottom (see __fitArt), so nothing clips away */
+  bottom: -6vw;
 }
 
 .layer img {

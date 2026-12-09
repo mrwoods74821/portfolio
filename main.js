@@ -6,9 +6,13 @@
 (function () {
   const art = document.querySelector(".art");
   const scene = document.querySelector(".scene");
+  // the rubble layer hangs below the canvas (see .art .rubble, -6vw);
+  // include that drop in the design height so the rubble's REAL bottom
+  // is what lands on the bottom of the page (no clipping at the end)
+  const RUBBLE_DROP_VW = 6;
   function fitArt() {
     if (!art || !scene) return;
-    const design = window.innerWidth * 2.204;
+    const design = window.innerWidth * (2.204 + RUBBLE_DROP_VW / 100);
     const k = Math.max(1, scene.offsetHeight / design);
     window.__artK = k;
     art.style.setProperty("--art-k", String(k));
