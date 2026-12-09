@@ -45,20 +45,24 @@
   update();
 })();
 
-// The visit starts at the bottom of the scene (on the rubble). The FIRST
-// scroll gesture glides all the way to the top, then this feature
-// switches off for good and scrolling is completely free.
+// The visit opens on the second-to-bottom image (the wall), one
+// viewport above the rubble. The FIRST scroll gesture glides all the
+// way to the top, then this feature switches off for good and
+// scrolling is completely free. The start hint fades on that first
+// gesture and never returns until reload.
 (function () {
   const DURATION_MS = 700;
   let off = false;
   let userActed = false;
+  const hint = document.querySelector(".hint");
 
   const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function scrollToSceneBottom() {
+  function scrollToStart() {
     if (!userActed) {
-      window.scrollTo(0, document.documentElement.scrollHeight);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.max(0, Math.round(max - window.innerHeight * 0.65)));
     }
   }
 
@@ -69,6 +73,7 @@
       const nav = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
       if (!nav.includes(e.key)) return;
     }
+    if (hint) hint.classList.add("hidden");
     glideToTop();
   }
 
@@ -100,9 +105,10 @@
   window.addEventListener("touchstart", markUser, { passive: true });
   window.addEventListener("keydown", markUser);
 
-  // park at the bottom now, and again once every image has loaded
-  // (image load grows the page; only if the user hasn't grabbed scroll yet)
-  scrollToSceneBottom();
-  requestAnimationFrame(scrollToSceneBottom);
-  window.addEventListener("load", scrollToSceneBottom);
+  // park at the opening view now, and again once every image has
+  // loaded (image load grows the page; only if the user hasn't grabbed
+  // scroll yet)
+  scrollToStart();
+  requestAnimationFrame(scrollToStart);
+  window.addEventListener("load", scrollToStart);
 })();
