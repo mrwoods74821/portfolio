@@ -23,7 +23,7 @@
 })();
 
 // The page simply starts at the top (scrollRestoration is manual in
-// the head); no opening view, glide, or start hint anymore.
+// the head); no opening view or glide anymore.
 
 // Artwork scrolls naturally; each layer additionally drifts with scroll
 // by its data-par factor (direct mapping, no easing => no drag feeling).

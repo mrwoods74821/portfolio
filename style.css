@@ -382,8 +382,8 @@ body {
   height: 1.05em;
 }
 
-/* downward chevron below the hero's scroll text, mirroring the
-   start hint's arrow (right+bottom borders, rotate 45deg = point down) */
+/* downward chevron below the hero's scroll text (right+bottom borders,
+   rotate 45deg = point down) */
 .sub-arrow {
   flex: none;
   width: 12px;
