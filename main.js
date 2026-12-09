@@ -34,24 +34,73 @@
   update();
 })();
 
-// Snap-back: any upward scroll at all jumps straight to the very top.
+// Scroll up at all => glide smoothly and quickly back to the very top.
 (function () {
-  const TOLERANCE = 2;   // px of jitter ignored
-  const ARM_ABOVE = 40;  // only engages once this far down the page
+  const DURATION_MS = 450;          // full glide time to the top
+  const IGNORE_JITTER = 2;          // px of jitter ignored
+  const ARM_ABOVE = 40;             // only engages this far down the page
   let lastY = window.scrollY;
-  let snapping = false;
+  let animId = null;
+
+  const prefersReducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function stopAnim() {
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+  }
+
+  function glideToTop() {
+    stopAnim();
+    const from = window.scrollY;
+    if (prefersReducedMotion || from <= 1) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / DURATION_MS);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic: fast start, soft landing
+      window.scrollTo(0, Math.round(from * (1 - eased)));
+      if (p < 1) {
+        animId = requestAnimationFrame(step);
+      } else {
+        animId = null;
+        lastY = 0;
+      }
+    }
+    animId = requestAnimationFrame(step);
+  }
 
   window.addEventListener("scroll", function () {
     const y = window.scrollY;
-    if (snapping) {
-      if (y === 0) snapping = false;
+    if (animId !== null) {
+      // glide in progress: a deliberate downward input cancels it,
+      // anything else is the glide's own scroll events
       lastY = y;
       return;
     }
-    if (lastY > ARM_ABOVE && y < lastY - TOLERANCE) {
-      snapping = true;
-      window.scrollTo(0, 0); // instant
+    if (y < lastY - IGNORE_JITTER) {
+      if (lastY > ARM_ABOVE) glideToTop();
+      lastY = y;
+    } else {
+      lastY = y;
     }
-    lastY = y;
   }, { passive: true });
+
+  // catch upward wheel/keys even when jitter keeps them under the threshold
+  window.addEventListener("wheel", function (e) {
+    if (e.deltaY < 0 && window.scrollY > ARM_ABOVE && animId === null) {
+      glideToTop();
+    }
+  }, { passive: true });
+
+  window.addEventListener("keydown", function (e) {
+    const up = ["ArrowUp", "PageUp", "Home"].includes(e.key);
+    if (up && window.scrollY > ARM_ABOVE && animId === null) {
+      glideToTop();
+    }
+  });
 })();
