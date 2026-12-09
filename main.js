@@ -43,7 +43,10 @@
   function scrollToStart() {
     if (!userActed) {
       if (window.__fitArt) window.__fitArt();
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      // measure against the scene (the art), not the whole page: the
+      // flat #121918 below-fold band lives *after* the bottom image
+      const sceneEl = document.querySelector(".scene");
+      const max = (sceneEl ? sceneEl.offsetHeight : document.documentElement.scrollHeight) - window.innerHeight;
       // open on the wall with the rubble below it, exactly as before
       // the deck existed: the window's bottom sits 40% into the
       // rubble band (rubble image is 49.7vw tall, scaled with the
@@ -158,7 +161,11 @@
     // wall+rubble opening). Layers keep moving while the artwork is
     // in view, at any deck length.
     const cap = Math.max(0, innerWidth * 2.204 - innerHeight);
-    const max = document.documentElement.scrollHeight - innerHeight;
+    // map drift over the SCENE range, not the whole page: the flat
+    // #121918 below-fold band after the bottom image must not push the
+    // collage past its approved full drift
+    const sceneEl = document.querySelector(".scene");
+    const max = Math.max(1, (sceneEl ? sceneEl.offsetHeight : document.documentElement.scrollHeight) - innerHeight);
     const eff = max > 0 ? (Math.min(Math.max(sy, 0), max) / max) * cap : 0;
     layers.forEach((el, i) => {
       el.style.transform = "translate3d(0, " + (eff * params[i]).toFixed(1) + "px, 0)";
