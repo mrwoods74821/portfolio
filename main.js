@@ -1,3 +1,27 @@
+// The collage is a fixed 220.4vw design canvas; this block scales it
+// uniformly (--art-k from its top edge) so its TOP sits at the top of
+// the page and its rubble BOTTOM lands exactly on the bottom of the
+// page, no matter how tall the deck grows. Runs before the opening
+// logic because the start anchor needs the scale factor.
+(function () {
+  const art = document.querySelector(".art");
+  const scene = document.querySelector(".scene");
+  function fitArt() {
+    if (!art || !scene) return;
+    const design = window.innerWidth * 2.204;
+    const k = Math.max(1, scene.offsetHeight / design);
+    window.__artK = k;
+    art.style.setProperty("--art-k", String(k));
+  }
+  window.__fitArt = fitArt;
+  fitArt();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(fitArt).observe(scene);
+  }
+  window.addEventListener("resize", fitArt);
+  window.addEventListener("load", fitArt);
+})();
+
 // The visit opens on the second-to-bottom image (the wall), one
 // viewport above the rubble. This block runs FIRST so the opening
 // position exists before any hero/appear logic reads scrollY.
@@ -18,11 +42,13 @@
 
   function scrollToStart() {
     if (!userActed) {
+      if (window.__fitArt) window.__fitArt();
       const max = document.documentElement.scrollHeight - window.innerHeight;
       // open on the wall with the rubble below it, exactly as before
       // the deck existed: the window's bottom sits 40% into the
-      // rubble band (rubble image is 49.7vw tall)
-      const rubble = window.innerWidth * 0.497;
+      // rubble band (rubble image is 49.7vw tall, scaled with the
+      // collage by --art-k)
+      const rubble = window.innerWidth * 0.497 * (window.__artK || 1);
       window.scrollTo(0, Math.max(0, Math.round(max - rubble * 0.6)));
     }
   }
@@ -125,10 +151,15 @@
   function update() {
     ticking = false;
     const sy = window.scrollY;
-    // Parallax acts over the 220.4vw art canvas only, exactly as on
-    // the original short page. Deeper in the deck the layers hold
-    // their final offset instead of sinking through the content.
-    const eff = Math.min(sy, Math.max(0, innerWidth * 2.204 - innerHeight));
+    // The collage is bottom-pinned in the scene, so drift is mapped
+    // across the WHOLE scroll range: 0 at the top of the page (the
+    // approved hero view), the original full drift
+    // (220.4vw - viewport height) at the very bottom (the approved
+    // wall+rubble opening). Layers keep moving while the artwork is
+    // in view, at any deck length.
+    const cap = Math.max(0, innerWidth * 2.204 - innerHeight);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const eff = max > 0 ? (Math.min(Math.max(sy, 0), max) / max) * cap : 0;
     layers.forEach((el, i) => {
       el.style.transform = "translate3d(0, " + (eff * params[i]).toFixed(1) + "px, 0)";
     });

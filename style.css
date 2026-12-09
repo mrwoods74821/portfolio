@@ -74,14 +74,19 @@ body {
 }
 
 /* the art canvas keeps the collage's fixed design space (designPx/13
-   = vw) so the original offsets and seams are untouched; the deck
-   flows over it */
+   = vw) so the original offsets and seams are untouched. JS sets
+   --art-k = scene height / design height and the canvas is uniformly
+   scaled from its top edge, so the TOP of the collage sits at the top
+   of the page and the rubble bottom lands exactly on the bottom of
+   the page, at any deck length. Sides are cropped by overflow. */
 .art {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 220.4vw;
+  transform-origin: top center;
+  transform: scale(var(--art-k, 1));
   pointer-events: none;
 }
 .layer {
@@ -188,6 +193,9 @@ body {
   position: relative;
   z-index: 2;
   padding: 100vh 0 9vh;
+  display: flex;
+  flex-direction: column;
+  gap: 13vh;
 }
 .block {
   width: min(1120px, 88vw);
@@ -202,7 +210,11 @@ body {
   text-align: center;
 }
 .block + .block {
-  margin-top: 13vh;
+  margin-top: 0; /* spacing now handled by .deck flex gap (order-independent) */
+}
+/* Web Development leads the deck */
+#webdev-block {
+  order: -1;
 }
 .block-title {
   margin: 0 0 1.9rem;
@@ -414,10 +426,10 @@ body {
   .hint-arrow { animation: none; }
 }
 
-/* the page ends exactly at the bottom of the rubble image: the scene
-   is never shorter than the art canvas (min-height), so the last
-   pixels of the page are the bottom of the collage at any width the
-   deck fits */
+/* the page ends exactly at the bottom of the rubble image: the art
+   canvas is bottom-pinned inside the scene (see .art), so even when
+   the deck is taller than the collage the last pixels of the page
+   are the bottom of the rubble */
 
 /* Valve credit line: overlaid on the shadowed base of the rubble, so
    the page still ends exactly at the bottom image (adds no height) */
