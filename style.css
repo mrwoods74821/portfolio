@@ -60,19 +60,20 @@ body {
   filter: grayscale(100%) contrast(1.08) brightness(1.02);
 }
 
-/* per-layer sizing: each cutout is about one viewport tall, so its
-   content stays on screen the whole scroll and every layer remains
-   visible while they slide across each other */
+/* per-layer sizing: every image is scaled up until it COVERS the whole
+   display (width and height), using its aspect ratio so nothing squishes.
+   aspect ratios: city 1.238, structure 1.268, wall 0.881, rubble 1.985 */
 .sky img {
   width: 100vw;
   height: 110vh;
   object-fit: cover;
 }
-.city img      { height: 95vh; width: auto; }
-.structure img { height: 95vh; width: auto; }
-.wall img      { height: 105vh; width: auto; }
-.rubble img    { height: 100vh; width: auto; }
-.structure     { bottom: 10vh; }
+.city img      { width: max(100vw, 123.8vh); height: auto; }
+.structure img { width: max(100vw, 126.8vh); height: auto; }
+.wall img      { width: max(100vw, 88.2vh); height: auto; }
+.rubble img    { width: max(100vw, 198.5vh); height: auto; }
+/* ship hangs from the top so it stays in frame at full-screen scale */
+.structure     { bottom: auto; top: -10vh; }
 
 /* content above the scene */
 .hero {
