@@ -7,8 +7,10 @@
 // reload.
 (function () {
   const DURATION_MS = 700;
+  const NAV_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
   let off = false;
   let userActed = false;
+  let gliding = false;
   const hint = document.querySelector(".hint");
 
   const prefersReducedMotion =
@@ -21,13 +23,28 @@
     }
   }
 
+  // While the glide owns the scroll position, native scroll input must
+  // not touch it: an un-prevented wheel delta lands on top of the
+  // glide's scrollTo and the page visibly jumps (jitter). These
+  // listeners stay attached for the life of the page but only act
+  // during the glide; afterwards all input scrolls freely.
+  window.addEventListener("wheel", function (e) {
+    if (gliding && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("touchmove", function (e) {
+    if (gliding && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("keydown", function (e) {
+    if (gliding && NAV_KEYS.includes(e.key) && e.cancelable) e.preventDefault();
+  });
+
   function markUser(e) {
     if (!userActed) userActed = true;
     if (off) return;
     if (e && e.type === "keydown") {
-      const nav = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-      if (!nav.includes(e.key)) return;
+      if (!NAV_KEYS.includes(e.key)) return;
     }
+    if (e && e.cancelable) e.preventDefault(); // also neutralizes the activating gesture
     if (hint) hint.classList.add("hidden");
     glideToTop();
   }
@@ -44,19 +61,38 @@
     const from = window.scrollY;
     if (prefersReducedMotion || from <= 1) {
       window.scrollTo(0, 0);
+      if (window.__driftUpdate) window.__driftUpdate();
       return;
     }
+    gliding = true;
     const t0 = performance.now();
+    let expected = from; // where we last told the page to be
     function step(now) {
       const p = Math.min(1, (now - t0) / DURATION_MS);
       const eased = 1 - Math.pow(1 - p, 3);
-      window.scrollTo(0, Math.round(from * (1 - eased)));
-      if (p < 1) requestAnimationFrame(step);
+      // If a stray wheel delta still moved the page despite
+      // preventDefault (compositor races), fold that delta into the
+      // path instead of snapping back against it. The user's input is
+      // honoured; the schedule (700ms, ease-out) is unchanged.
+      const y = window.scrollY;
+      if (y !== expected) from = Math.max(0, from + (y - expected));
+      const target = Math.round(from * (1 - eased));
+      expected = target;
+      window.scrollTo(0, target);
+      // apply the layer drift in THIS frame from THIS scroll position;
+      // waiting for the scroll event would paint the transform up to
+      // 40px stale on the opening (fastest) frames of the glide
+      if (window.__driftUpdate) window.__driftUpdate();
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        gliding = false;
+      }
     }
     requestAnimationFrame(step);
   }
 
-  window.addEventListener("wheel", markUser, { passive: true });
+  window.addEventListener("wheel", markUser, { passive: false });
   window.addEventListener("touchstart", markUser, { passive: true });
   window.addEventListener("keydown", markUser);
 
@@ -97,6 +133,10 @@
       }
     }
   }
+
+  // the opening glide drives scrollTo itself and calls this back inside
+  // the same animation frame, so scroll position and drift paint together
+  window.__driftUpdate = update;
 
   function onScroll() {
     if (!ticking) {
