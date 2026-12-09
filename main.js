@@ -1,10 +1,15 @@
 // Scroll-driven parallax: layers sink into a stacked deck.
-// Layer i's top edge lands at i*20vh and stops there, so depth order
-// (sky, city, structure, wall, rubble) is preserved at every position.
+// Layer i's top edge lands at i*22vh. Each layer travels on its own
+// time window (farther layers dock first) so the deck opens top-down
+// instead of every image crawling over every other one.
 (function () {
   const layers = Array.from(document.querySelectorAll(".layer"));
   const hero = document.querySelector(".hero");
-  const BAND_VH = 80 / Math.max(1, layers.length - 1);
+  const BAND_VH = 88 / Math.max(1, layers.length - 1);
+  // start/finish times per layer: sky fixed; farther layers dock first,
+  // closer layers hold their composed spot until it is their turn
+  const START = [0, 0, 0.1, 0.2, 0.55];
+  const FINISH = [0, 0.3, 0.5, 0.8, 1];
   const maxScroll = () =>
     Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
@@ -18,8 +23,13 @@
     const p = Math.min(1, Math.max(0, window.scrollY / maxScroll()));
     const vh = window.innerHeight / 100;
     layers.forEach((el, i) => {
-      const target = i * BAND_VH * vh;
-      el.style.setProperty("--ty", ((target - tops0[i]) * p).toFixed(1) + "px");
+      const slot = i * BAND_VH * vh;
+      const start = START[i] !== undefined ? START[i] : 0;
+      const finish = FINISH[i] !== undefined ? FINISH[i] : 1;
+      let local = finish <= start ? 1 : (p - start) / (finish - start);
+      local = Math.min(1, Math.max(0, local));
+      local = local * local * (3 - 2 * local); // smoothstep
+      el.style.setProperty("--ty", ((slot - tops0[i]) * local).toFixed(1) + "px");
     });
     if (hero) {
       hero.style.opacity = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.7));
