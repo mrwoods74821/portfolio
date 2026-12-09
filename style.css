@@ -465,3 +465,78 @@ body {
       rgba(8, 10, 9, 0.35) 80%,
       rgba(8, 10, 9, 0.7) 100%);
 }
+
+/* Video thumbnail rails: two fixed columns of YouTube thumbnails that
+   scroll vertically forever (left up, right down). Each track holds
+   the set twice and translates -50% for a seamless loop; the mask
+   fades thumbs out at the viewport top and bottom. Hover pauses the
+   track and enlarges the thumbnail; clicking opens the video. */
+.rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 170px;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.rail-left { left: 14px; }
+.rail-right { right: 14px; }
+.rail-track {
+  display: flex;
+  flex-direction: column;
+  animation: rail-up var(--dur, 90s) linear infinite;
+  will-change: transform;
+}
+.rail-right .rail-track {
+  animation-name: rail-down;
+}
+@keyframes rail-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes rail-down {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+/* pause while the visitor is inspecting a thumbnail */
+.rail-track:has(.rail-thumb:hover) {
+  animation-play-state: paused;
+}
+.rail-thumb {
+  pointer-events: auto;
+  display: block;
+  flex: none;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  background: #0a0c0b;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.rail-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+.rail-thumb:hover {
+  transform: scale(1.4);
+  position: relative;
+  z-index: 5;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.rail-thumb:hover img { opacity: 1; }
+/* rails need side gutters; drop them on narrow viewports */
+@media (max-width: 1250px) {
+  .rail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-track { animation: none; }
+}
