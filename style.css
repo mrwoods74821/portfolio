@@ -39,12 +39,11 @@ body {
   text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
 }
 
-/* one tall scene the layers live in (their section: 300vw, max 3900px).
-   the pinned sky fills the viewport everywhere inside it */
+/* one tall scene the artwork lives in. Layers scroll at natural speed:
+   sky underlies everything, rubble finishes the scene at the bottom */
 .scene {
   position: relative;
-  height: 300vw;
-  max-height: 3900px;
+  height: 220.4vw;
   overflow: hidden;
 }
 
@@ -52,13 +51,25 @@ body {
   position: absolute;
   left: 0;
   width: 100%;
-  will-change: transform;
 }
 
 .layer img {
   display: block;
   width: 100%;
   height: auto;
+}
+.sky img {
+  height: 220.4vw;
+  object-fit: cover;
+}
+/* feather shared edges so artwork seams dissolve into the haze */
+.wall img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+}
+.rubble img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
 }
 
 /* hero rides the top of the scene and fades on scroll */
