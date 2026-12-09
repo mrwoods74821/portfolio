@@ -1,9 +1,7 @@
 /* ============================================================
    PARALLAX PORTFOLIO
-   - gray page background shows through every layer
+   - gray page background behind the scene
    - all images rendered monochrome (grayscale filter)
-   - per-layer transparency set by the --op custom property
-     (lower --op = more see-through)
    ============================================================ */
 
 :root {
@@ -37,7 +35,6 @@ body {
   bottom: 0;
   transform: translate(-50%, var(--ty, 0px));
   will-change: transform;
-  opacity: var(--op, 0.6);
 }
 
 .layer img {
