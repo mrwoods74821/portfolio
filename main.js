@@ -33,3 +33,25 @@
   window.addEventListener("resize", onScroll, { passive: true });
   update();
 })();
+
+// Snap-back: any upward scroll at all jumps straight to the very top.
+(function () {
+  const TOLERANCE = 2;   // px of jitter ignored
+  const ARM_ABOVE = 40;  // only engages once this far down the page
+  let lastY = window.scrollY;
+  let snapping = false;
+
+  window.addEventListener("scroll", function () {
+    const y = window.scrollY;
+    if (snapping) {
+      if (y === 0) snapping = false;
+      lastY = y;
+      return;
+    }
+    if (lastY > ARM_ABOVE && y < lastY - TOLERANCE) {
+      snapping = true;
+      window.scrollTo(0, 0); // instant
+    }
+    lastY = y;
+  }, { passive: true });
+})();
