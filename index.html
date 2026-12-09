@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <!-- depth: sky = farthest, rubble = closest.
+       data-drop = how far (in vh) the layer sinks over one full page scroll.
+       closer layers drop more => they separate and slide across each other.
+       --op = layer opacity (lower = more see-through over the gray background). -->
+  <div class="layer sky"       data-drop="0"  style="--op: 0.60"><img src="assets/layer0-sky.jpg" alt=""></div>
+  <div class="layer city"      data-drop="12" style="--op: 0.55"><img src="assets/layer1-city.png" alt=""></div>
+  <div class="layer structure" data-drop="28" style="--op: 0.50"><img src="assets/layer2-structure.png" alt=""></div>
+  <div class="layer wall"      data-drop="46" style="--op: 0.60"><img src="assets/layer3-wall.png" alt=""></div>
+  <div class="layer rubble"    data-drop="62" style="--op: 0.70"><img src="assets/layer4-rubble.png" alt=""></div>
+</div>
+
+<header class="hero">
+  <h1>PORTFOLIO</h1>
+  <p class="sub">scroll</p>
+</header>
+
+<div class="spacer"></div>
+
+<footer class="end">
+  <p>-- fin --</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

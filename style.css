@@ -1,0 +1,102 @@
+/* ============================================================
+   PARALLAX PORTFOLIO
+   - gray page background shows through every layer
+   - all images rendered monochrome (grayscale filter)
+   - per-layer transparency set by the --op custom property
+     (lower --op = more see-through)
+   ============================================================ */
+
+:root {
+  --bg-gray: #7d7d7d;      /* the gray background */
+  --ink: #e8e8e8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg-gray);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* fixed viewport through which the layers slide */
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, var(--ty, 0px));
+  will-change: transform;
+  opacity: var(--op, 0.6);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%) contrast(1.08) brightness(1.02);
+}
+
+/* per-layer widths: foreground layers extend past the viewport
+   so horizontal framing survives the scroll drift */
+.sky img {
+  width: 100vw;
+  height: 110vh;
+  object-fit: cover;
+}
+.city      { width: 110vw; }
+.structure { width: 125vw; }
+.wall      { width: 115vw; }
+.rubble    { width: 150vw; }
+
+/* content above the scene */
+.hero {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 200;
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.hero .sub {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.6em;
+  text-indent: 0.6em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.spacer { height: 300vh; }
+
+.end {
+  position: relative;
+  z-index: 1;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.4em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
