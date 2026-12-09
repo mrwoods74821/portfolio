@@ -220,6 +220,26 @@ body {
 .rubble {
   bottom: 0;
 }
+
+/* Valve credit line: overlaid on the shadowed base of the rubble, so
+   the page still ends exactly at the bottom image (adds no height) */
+.credit {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2vh;
+  transform: translateX(-50%);
+  width: min(92vw, 900px);
+  margin: 0;
+  z-index: 2;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  color: #fff;
+  opacity: 0.45;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
 /* gentle darkening gradient: the scene sinks into shadow right before
    the page ends */
 .rubble::after {
