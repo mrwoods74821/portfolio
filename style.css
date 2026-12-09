@@ -521,17 +521,13 @@ body {
 
 /* Playtesting: company logos + video previews */
 /* the flat band that continues the page below the bottom image */
-.below-fold {
-  background: #191f1e;
-  position: relative;
-  z-index: 2;
-  padding: 8vh 0 4vh;
-}
-.below-fold .credit {
-  position: static;
-  transform: none;
-  margin: 10vh auto 2vh;
+.deck .credit {
   text-align: center;
+  opacity: 0.65;
+  margin: 0;
+}
+#playtesting-block {
+  order: 5;
 }
 .logos {
   list-style: none;
