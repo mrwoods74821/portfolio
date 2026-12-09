@@ -520,7 +520,7 @@ body {
 /* Playtesting: company logos + video previews */
 /* the flat band that continues the page below the bottom image */
 .below-fold {
-  background: #121918;
+  background: #191f1e;
   position: relative;
   z-index: 2;
   padding: 8vh 0 4vh;

@@ -44,7 +44,7 @@
     if (!userActed) {
       if (window.__fitArt) window.__fitArt();
       // measure against the scene (the art), not the whole page: the
-      // flat #121918 below-fold band lives *after* the bottom image
+      // flat #191f1e below-fold band lives *after* the bottom image
       const sceneEl = document.querySelector(".scene");
       const max = (sceneEl ? sceneEl.offsetHeight : document.documentElement.scrollHeight) - window.innerHeight;
       // open on the wall with the rubble below it, exactly as before
@@ -163,7 +163,7 @@
     // in view, at any deck length.
     const cap = Math.max(0, innerWidth * 2.204 - innerHeight);
     // map drift over the SCENE range, not the whole page: the flat
-    // #121918 below-fold band after the bottom image must not push the
+    // #191f1e below-fold band after the bottom image must not push the
     // collage past its approved full drift
     const sceneEl = document.querySelector(".scene");
     const max = Math.max(1, (sceneEl ? sceneEl.offsetHeight : document.documentElement.scrollHeight) - innerHeight);
