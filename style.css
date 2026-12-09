@@ -39,11 +39,12 @@ body {
   text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
 }
 
-/* one tall scene the layers live in
-   (design: wall top 1200 + height 1600 = 2800px) / 13 */
+/* one tall scene the layers live in (their section: 300vw, max 3900px).
+   the pinned sky fills the viewport everywhere inside it */
 .scene {
   position: relative;
-  height: 215vw;
+  height: 300vw;
+  max-height: 3900px;
   overflow: hidden;
 }
 
@@ -93,13 +94,15 @@ body {
   opacity: 0.7;
 }
 
+/* solid dark closing section, like their post-feature content;
+   no raw gray showing where the scene ends */
 .end {
   position: relative;
   z-index: 1;
-  height: 60vh;
+  background: #1d1f22;
+  padding: 22vh 0 26vh;
   display: flex;
   align-items: center;
   justify-content: center;
   letter-spacing: 0.4em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
 }
