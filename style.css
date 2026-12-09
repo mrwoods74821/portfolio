@@ -134,44 +134,21 @@ body {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8), 0 0 46px rgba(0, 0, 0, 0.5);
 }
 
-/* appear effect: text stays invisible until the one-time reveal,
+/* appear effect: the title stays invisible until the one-time reveal,
    which fades it in and keeps it visible (animation fill: both) */
-.hero h1,
-.hero .sub {
+.hero h1 {
   opacity: 0;
 }
 @keyframes hero-appear {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: none; }
 }
-@keyframes hero-appear-sub {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 0.7; transform: none; }
-}
 .hero.reveal h1 {
   animation: hero-appear 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
-.hero.reveal .sub {
-  animation: hero-appear-sub 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
 @media (prefers-reduced-motion: reduce) {
-  .hero h1, .hero .sub { opacity: 1; }
-  .hero.reveal h1, .hero.reveal .sub { animation: none; }
-}
-
-.hero .sub {
-  margin-top: 2rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.6em;
-  text-indent: 0.6em;
-  text-transform: uppercase;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  /* steady-state opacity (0.7) is held by the hero-appear-sub fill;
-     the hidden-before-reveal base lives above with the keyframes */
+  .hero h1 { opacity: 1; }
+  .hero.reveal h1 { animation: none; }
 }
 
 /* portfolio deck: a wide column of large panels flowing through the
@@ -380,25 +357,6 @@ body {
 .proj-links .ic {
   width: 1.05em;
   height: 1.05em;
-}
-
-/* downward chevron below the hero's scroll text (right+bottom borders,
-   rotate 45deg = point down) */
-.sub-arrow {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-right: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
-  animation: sub-bob 1.6s ease-in-out infinite;
-}
-@keyframes sub-bob {
-  0%, 100% { transform: rotate(45deg) translate(0, 0); }
-  50%      { transform: rotate(45deg) translate(4px, 4px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sub-arrow { animation: none; }
 }
 
 /* the page ends exactly at the bottom of the rubble image: the art
