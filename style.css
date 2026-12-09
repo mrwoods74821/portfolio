@@ -212,7 +212,10 @@ body {
 .block + .block {
   margin-top: 0; /* spacing now handled by .deck flex gap (order-independent) */
 }
-/* Web Development leads the deck */
+/* About leads the deck, Web Development sits directly below it */
+#about-block {
+  order: -2;
+}
 #webdev-block {
   order: -1;
 }
