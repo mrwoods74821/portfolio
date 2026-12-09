@@ -185,7 +185,7 @@ body {
   gap: 13vh;
 }
 .block {
-  width: min(1020px, calc(100vw - 470px));
+  width: min(1120px, 88vw);
   margin: 0 auto;
   padding: 2.4rem 2.8rem 2.8rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -309,12 +309,12 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
   text-align: left;
 }
 .proj {
-  padding: 1.25rem 1.5rem;
+  padding: 1.6rem 1.9rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 12px;
   background: rgba(8, 10, 12, 0.55);
@@ -336,6 +336,32 @@ body {
   flex-wrap: wrap;
   gap: 1rem;
   margin: 0.8em 0 0;
+}
+.proj-videos {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.proj-videos a {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #0a0c0b;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.proj-videos a:hover {
+  transform: scale(1.03);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.proj-videos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 .proj-links a {
   display: inline-flex;
@@ -453,70 +479,7 @@ body {
       rgba(8, 10, 9, 0.7) 100%);
 }
 
-/* Video thumbnail rails: two fixed side columns of YouTube thumbnails,
-   individually scrollable (wheel or drag over a column scrolls only
-   that column; overscroll-behavior keeps the page still). They sit in
-   the same side space as the deck panels, start below the hero, and
-   fade out at both ends via the mask. Hover enlarges a thumbnail;
-   clicking opens the video. */
-.rail {
-  position: fixed;
-  z-index: 3;
-  top: 10vh;
-  bottom: 4vh;
-  width: 170px;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  overscroll-behavior: contain;
-  -webkit-mask-image: linear-gradient(to bottom,
-      transparent 0%, #000 12%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to bottom,
-      transparent 0%, #000 12%, #000 92%, transparent 100%);
-}
-.rail::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-.rail-left { left: 14px; }
-.rail-right { right: 14px; }
-.rail-track {
-  display: flex;
-  flex-direction: column;
-}
-.rail-thumb {
-  pointer-events: auto;
-  display: block;
-  flex: none;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  background: #0a0c0b;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-.rail-thumb img {
-  display: block;
-  width: 100%;
-  height: auto;
-  opacity: 0.85;
-  transition: opacity 0.25s ease;
-}
-.rail-thumb:hover {
-  transform: scale(1.4);
-  position: relative;
-  z-index: 5;
-  border-color: rgba(255, 255, 255, 0.55);
-}
-.rail-thumb:hover img { opacity: 1; }
-/* rails need side gutters; drop them on narrow viewports */
-@media (max-width: 1250px) {
-  .rail { display: none; }
-  .block { width: min(1120px, 88vw); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .rail-track { animation: none; }
 }
 
 /* Playtesting: company logos + video previews */
