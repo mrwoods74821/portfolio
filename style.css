@@ -177,6 +177,22 @@ body {
   letter-spacing: 0.18em;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 0, 0, 0.85);
 }
+.about-line + .about-line {
+  margin-top: 0.55em;
+}
+.about a,
+.socials a {
+  color: #fff;
+  pointer-events: auto; /* .about itself stays click-through */
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+.about a:hover,
+.socials a:hover {
+  text-decoration-color: #fff;
+}
 .langs {
   list-style: none;
   margin: 1.1rem 0 0;
@@ -195,6 +211,35 @@ body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* contact links: same chip family, clickable */
+.socials {
+  list-style: none;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.socials li {
+  padding: 0.42em 1.05em;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 10, 12, 0.55);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+.socials a {
+  text-decoration: none;
+  display: block;
+}
+.socials li:hover {
+  background: rgba(30, 34, 38, 0.75);
+  border-color: rgba(255, 255, 255, 0.8);
 }
 
 /* downward chevron below the hero's scroll text, mirroring the
