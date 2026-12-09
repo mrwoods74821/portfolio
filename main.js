@@ -149,3 +149,17 @@
   window.addEventListener("resize", onScroll, { passive: true });
   update();
 })();
+
+// Tab switching for the content panel (About / Game Dev / GLua / Roblox).
+(function () {
+  const tabs = Array.from(document.querySelectorAll(".tabs [role=tab]"));
+  function select(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => select(t)));
+})();
