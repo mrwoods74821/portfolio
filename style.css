@@ -95,7 +95,9 @@ body {
   width: 100%;
 }
 .art .rubble {
-  bottom: 0;
+  /* sits slightly lower than the canvas bottom; the excess clips at the
+     scene edge so the rubble top (and its seam with the wall) moves down */
+  bottom: -2vw;
 }
 
 .layer img {
