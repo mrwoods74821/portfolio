@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Half-Life: Alyx</title>
+
+		<link rel="apple-touch-icon" sizes="180x180" href="https://www.half-life.com/apple-touch-icon.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="https://cdn.akamai.steamstatic.com/half-life.com/images/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="https://cdn.akamai.steamstatic.com/half-life.com/images/favicon-16x16.png">
+		<link rel="manifest" href="https://cdn.akamai.steamstatic.com/half-life.com/images/site.webmanifest">
+		<link rel="mask-icon" href="https://www.half-life.com/safari-pinned-tab.svg" color="#ff862c">
+		<link rel="shortcut icon" href="https://www.half-life.com/favicon.ico">
+		<meta name="msapplication-TileColor" content="#111717">
+		<meta name="msapplication-config" content="https://cdn.akamai.steamstatic.com/half-life.com/images/browserconfig.xml">
+		<meta name="theme-color" content="#ffffff">
+
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+		<meta name="description" content="A VR Return to Half-Life. Set between Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.">
+		<meta name="image" content="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_meta_image.jpg">
+
+		<meta itemprop="name" content="Half-Life: Alyx">
+		<meta itemprop="description" content="A VR Return to Half-Life. Set between Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.">
+		<meta itemprop="image" content="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_meta_image.jpg">
+
+		<meta property="og:title" content="Half-Life: Alyx">
+		<meta property="og:description" content="A VR Return to Half-Life. Set between Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.">
+		<meta property="og:image" content="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_meta_image.jpg">
+		<meta property="og:site_name" content="Half-Life">
+		<meta property="og:type" content="website">
+
+		<meta name="twitter:card" content="summary">
+
+		<link href="https://www.half-life.com/public/css/global.css?v=sAz0i5NIaNGn&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<link href="https://www.half-life.com/public/css/fonts.css?v=l2f4otnNwxQt&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<link href="https://www.half-life.com/public/css/jquery.fancybox.min.css?v=otQlhCkvZMWC&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<link href="https://www.half-life.com/public/css/game.css?v=I7WENCep1G5R&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<link href="https://www.half-life.com/public/css/alyx.css?v=ASd1xJegHKdG&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<link href="https://www.half-life.com/public/css/slick.css?v=84stsQ4BsVcn&amp;_cdn=akamai" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://www.half-life.com/en/public/javascript/jquery-3.4.1.min.js?v=Igr9dD2elkOF&amp;_cdn=akamai"></script>
+<script type="text/javascript">$J = jQuery.noConflict();</script>
+<script type="text/javascript" src="https://www.half-life.com/en/public/javascript/halflifecom.js?v=MVMQycM5sNkB&amp;_cdn=akamai"></script>
+
+<script type="text/javascript">
+</script><script type="text/javascript" src="https://www.half-life.com/en/public/javascript/alyx.js?v=FnkdU7GOn2uY&amp;_cdn=akamai"></script>
+<script type="text/javascript" src="https://www.half-life.com/en/public/javascript/jquery.fancybox.min.js?v=N83-B5PAfa-M&amp;_cdn=akamai"></script>
+<script type="text/javascript" src="https://www.half-life.com/en/public/javascript/slick.min.js?v=1aYcdJ5E5HFZ&amp;_cdn=akamai"></script>
+
+	</head>
+	<body data-vsapp-context="game alyx alyxstatic" class="game alyx alyxstatic ">
+		<div class="site_wrapper">
+			<header class="main_header">
+				<div class="header_inner_wrapper">
+					<!-- linebreaks between li elements intentionally removed to avoid extra whitespace between inline-block elements -->
+					<ul class="top_nav" id="burg_owner"><li id="burg_deadzone">
+						</li><li class="home">
+							<a href="https://www.half-life.com/en/home"><svg id="halflife-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53.35 54.13"><title>Half-Life Logo</title><g id="Layer_1-2" data-name="Layer 1"><polygon points="12.32 0 12.32 8.26 19.27 8.26 22.02 15.06 0 51.9 11.27 51.9 26.75 27.79 36.83 54.13 53.35 49.15 50.6 40.63 43.01 43.12 26.34 0 12.32 0" /></g></svg></a>
+															<a class="language-button hide-desktop">
+									<svg width="90" height="70" viewBox="0 0 64 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path class="bg" d="M0 20.6929C0 9.64718 8.95431 0.692871 20 0.692871H44C55.0457 0.692871 64 9.64718 64 20.6929V20.6929C64 31.7386 55.0457 40.6929 44 40.6929H20C8.95431 40.6929 0 31.7386 0 20.6929V20.6929Z" fill="#ffffff00"/>
+										<path class="globe" d="M24 10.6929C22.0222 10.6929 20.0888 11.2794 18.4443 12.3782C16.7998 13.477 15.5181 15.0388 14.7612 16.866C14.0043 18.6933 13.8063 20.704 14.1922 22.6438C14.578 24.5836 15.5304 26.3654 16.9289 27.7639C18.3275 29.1625 20.1093 30.1149 22.0491 30.5007C23.9889 30.8866 25.9996 30.6885 27.8268 29.9317C29.6541 29.1748 31.2159 27.8931 32.3147 26.2486C33.4135 24.6041 34 22.6707 34 20.6929C34 19.3797 33.7413 18.0793 33.2388 16.866C32.7363 15.6528 31.9997 14.5504 31.0711 13.6218C30.1425 12.6932 29.0401 11.9566 27.8268 11.4541C26.6136 10.9515 25.3132 10.6929 24 10.6929V10.6929ZM31.2133 19.4262H28.2333C28.177 17.6376 27.8741 15.8653 27.3333 14.1595C28.3436 14.6772 29.2198 15.4224 29.8931 16.3363C30.5664 17.2502 31.0183 18.3079 31.2133 19.4262ZM24.06 28.0262H23.94C23.44 27.5929 22.4867 25.5529 22.3 21.9595H25.7C25.5133 25.5529 24.56 27.5929 24.06 28.0262ZM22.3 19.4262C22.4867 15.8329 23.44 13.7929 23.94 13.3595H24.06C24.56 13.7929 25.5133 15.8329 25.7 19.4262H22.3ZM20.6667 14.1595C20.1168 15.8641 19.805 17.6364 19.74 19.4262H16.7867C16.9817 18.3079 17.4336 17.2502 18.1069 16.3363C18.7802 15.4224 19.6564 14.6772 20.6667 14.1595ZM16.7867 21.9595H19.7667C19.823 23.7481 20.1259 25.5204 20.6667 27.2262C19.6564 26.7085 18.7802 25.9634 18.1069 25.0495C17.4336 24.1356 16.9817 23.0778 16.7867 21.9595V21.9595ZM27.3333 27.2262C27.8832 25.5217 28.195 23.7494 28.26 21.9595H31.24C31.0422 23.0804 30.5862 24.1397 29.9081 25.0539C29.2301 25.968 28.3486 26.7117 27.3333 27.2262V27.2262Z" fill="#67707B"/>
+										<path class="arrow" d="M45.9936 23.5395L41.0703 18.6162H50.917L45.9936 23.5395Z" fill="#B8BCBF"/>
+									</svg>
+								</a>
+														<a href="javascript:void(0);" id="burg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 17.78"><g id="Layer_1-2" data-name="Layer 1"><line y1="1.5" x2="20" y2="1.5" style="stroke-width: 3px"/><line y1="8.89" x2="20" y2="8.89" style="stroke-width: 3px"/><line y1="16.28" x2="20" y2="16.28" style="stroke-width: 3px"/></g></svg></a>
+						</li><li class="halflife">
+							<a href="https://www.half-life.com/en/halflife"><h3>Half-Life</h3></a>
+						</li><li class="halflife2 hl2">
+							<a href="https://www.half-life.com/en/halflife2"><h3>Half-Life 2</h3></a>
+						</li><li class="halflife2 ep1">
+							<a href="https://www.half-life.com/en/episode1"><h3>Episode 1</h3></a>
+						</li><li class="halflife2 ep2">
+							<a href="https://www.half-life.com/en/episode2"><h3>Episode 2</h3></a>
+						</li><li class="alyx">
+							<a class="show820" href="https://www.half-life.com/en/alyx"><h3>Half-Life: Alyx</h3></a><a class="hide820"><h3>Alyx</h3></a>
+						</li>
+													<li class="language-button hide-mobile">
+								<a>
+									<svg width="64" height="41" viewBox="0 0 64 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path class="bg" d="M0 20.6929C0 9.64718 8.95431 0.692871 20 0.692871H44C55.0457 0.692871 64 9.64718 64 20.6929V20.6929C64 31.7386 55.0457 40.6929 44 40.6929H20C8.95431 40.6929 0 31.7386 0 20.6929V20.6929Z" fill="#ffffff00"/>
+										<path class="globe" d="M24 10.6929C22.0222 10.6929 20.0888 11.2794 18.4443 12.3782C16.7998 13.477 15.5181 15.0388 14.7612 16.866C14.0043 18.6933 13.8063 20.704 14.1922 22.6438C14.578 24.5836 15.5304 26.3654 16.9289 27.7639C18.3275 29.1625 20.1093 30.1149 22.0491 30.5007C23.9889 30.8866 25.9996 30.6885 27.8268 29.9317C29.6541 29.1748 31.2159 27.8931 32.3147 26.2486C33.4135 24.6041 34 22.6707 34 20.6929C34 19.3797 33.7413 18.0793 33.2388 16.866C32.7363 15.6528 31.9997 14.5504 31.0711 13.6218C30.1425 12.6932 29.0401 11.9566 27.8268 11.4541C26.6136 10.9515 25.3132 10.6929 24 10.6929V10.6929ZM31.2133 19.4262H28.2333C28.177 17.6376 27.8741 15.8653 27.3333 14.1595C28.3436 14.6772 29.2198 15.4224 29.8931 16.3363C30.5664 17.2502 31.0183 18.3079 31.2133 19.4262ZM24.06 28.0262H23.94C23.44 27.5929 22.4867 25.5529 22.3 21.9595H25.7C25.5133 25.5529 24.56 27.5929 24.06 28.0262ZM22.3 19.4262C22.4867 15.8329 23.44 13.7929 23.94 13.3595H24.06C24.56 13.7929 25.5133 15.8329 25.7 19.4262H22.3ZM20.6667 14.1595C20.1168 15.8641 19.805 17.6364 19.74 19.4262H16.7867C16.9817 18.3079 17.4336 17.2502 18.1069 16.3363C18.7802 15.4224 19.6564 14.6772 20.6667 14.1595ZM16.7867 21.9595H19.7667C19.823 23.7481 20.1259 25.5204 20.6667 27.2262C19.6564 26.7085 18.7802 25.9634 18.1069 25.0495C17.4336 24.1356 16.9817 23.0778 16.7867 21.9595V21.9595ZM27.3333 27.2262C27.8832 25.5217 28.195 23.7494 28.26 21.9595H31.24C31.0422 23.0804 30.5862 24.1397 29.9081 25.0539C29.2301 25.968 28.3486 26.7117 27.3333 27.2262V27.2262Z" fill="#67707B"/>
+										<path class="arrow" d="M45.9936 23.5395L41.0703 18.6162H50.917L45.9936 23.5395Z" fill="#B8BCBF"/>
+									</svg>
+								</a>
+							</li>
+											</ul>
+				</div>
+			</header>
+							<div id="language-dropdown">
+										<div class="head language-text-line">Change language</div>
+					<div class="menu">
+													<a class="language-text-line language-option current-lang" href="https://www.half-life.com/en/alyx">
+								<span>English</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/fr/alyx">
+								<span>Français (French)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/de/alyx">
+								<span>Deutsch (German)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/ja/alyx">
+								<span>日本語 (Japanese)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/ko/alyx">
+								<span>한국어 (Korean)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/es-419/alyx">
+								<span>Español - Latinoamérica (Spanish - Latin America)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/ru/alyx">
+								<span>Русский (Russian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/zh-cn/alyx">
+								<span>简体中文 (Simplified Chinese)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/es/alyx">
+								<span>Español - España (Spanish - Spain)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/zh-tw/alyx">
+								<span>繁體中文 (Traditional Chinese)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/pt-br/alyx">
+								<span>Português - Brasil (Portuguese - Brazil)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/bg/alyx">
+								<span>Български (Bulgarian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/cs/alyx">
+								<span>Čeština (Czech)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/da/alyx">
+								<span>Dansk (Danish)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/nl/alyx">
+								<span>Nederlands (Dutch)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/fi/alyx">
+								<span>Suomi (Finnish)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/el/alyx">
+								<span>Ελληνικά (Greek)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/hu/alyx">
+								<span>Magyar (Hungarian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/it/alyx">
+								<span>Italiano (Italian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/no/alyx">
+								<span>Norsk (Norwegian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/pl/alyx">
+								<span>Polski (Polish)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/pt/alyx">
+								<span>Português (Portuguese - Portugal)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/ro/alyx">
+								<span>Română (Romanian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/sv/alyx">
+								<span>Svenska (Swedish)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/th/alyx">
+								<span>ไทย (Thai)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/tr/alyx">
+								<span>Türkçe (Turkish)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/uk/alyx">
+								<span>Українська (Ukrainian)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/vi/alyx">
+								<span>Tiếng Việt (Vietnamese)</span>
+							</a>
+													<a class="language-text-line language-option" href="https://www.half-life.com/id/alyx">
+								<span>Bahasa Indonesia (Indonesian)</span>
+							</a>
+											</div>
+					<a id="language-close" class="language-text-line">Cancel [esc]</a>
+				</div>
+					<div class="scrim" id="scrim"></div>
+			<div id="content_outer_wrapper">
+				<div id="content_inner_wrapper">
+					<div id="content" data-content-context="game alyx alyxstatic">
+<div id="scrollinfo"></div>
+	<div class="xs-max-width"></div>
+	<section id="parparent" class="image feature parallaxparent">
+		<div class="parallax composite" id="parallax-1" data-speed="fixed">
+		</div>
+		<div class="parallax composite" id="parallax-3" data-speed="-95">
+		</div>
+		<div class="parallax composite" id="parallax-2" data-speed="-70">
+		</div>
+		<div class="parallax composite" id="parallax-4" data-speed="-48">
+		</div>
+		<div id="textcontain" class="type featureintro parallax par-only" data-threshmin="2300" data-threshmax="3950" data-speed="-82">
+			<div id="logotypepreface" class="hl-featureintro-copy fade out" data-fadestart="600" data-fadeend="1300">A VR Return To</div>
+			<div class="hl-logotype" id="expando" data-expandstart="200" data-expandend="1980">Half-Life</div>
+			<div id="logotypecontainer" class="logoletters">            
+				<img id="alyx_a" class="alyx_letter fade in" data-fadestart="1300" data-fadeend="2100" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_a.png" />
+				<img id="alyx_l" class="alyx_letter fade in" data-fadestart="1400" data-fadeend="2400" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_l.png" />
+				<img id="alyx_y" class="alyx_letter fade in" data-fadestart="1100" data-fadeend="2100" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_y.png" />
+				<img id="alyx_x" class="alyx_letter fade in" data-fadestart="1200" data-fadeend="2200" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_x.png" />
+			</div>
+		</div>
+		<div id="statictextcontain" class="type featureintro static-only">
+			<div class="hl-featureintro-copy">A VR Return To</div>
+			<div class="hl-logotype">Half-Life</div>   
+			<div id="staticlogocontain">
+				<div class="hl-logotype-wide">Half-Life</div>
+				<div id="staticlogotypecontainer">
+					<img id="alyx_a" class="alyx_letter" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_a.png" />
+					<img id="alyx_l" class="alyx_letter" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_l.png" />
+					<img id="alyx_y" class="alyx_letter" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_y.png" />
+					<img id="alyx_x" class="alyx_letter" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_logo_x.png" />
+				</div>
+			</div>
+		</div>
+		<div class="composite" id="parallax-5">
+		</div>
+		<img class="staticcomp" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_feature2.jpg" />
+	</section>
+	<section class="row available inverted">
+		<div class="col_8">
+			<h1>Now Available</h1>
+		</div>
+		<div class="col_4 outbound">
+			<a href="https://store.steampowered.com/app/546560/HalfLife_Alyx/" target="_blank">
+				<button class="buy">
+					<h3>Play it on Steam</h3>
+				</button>
+			</a>
+		</div>
+	</section>
+	<section class="video inverted alyxtrailer row c3">
+
+		<a class="featured" data-fancybox href="https://www.youtube.com/watch?v=O2W0N3uKXmo">
+				<img id="videocontain" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_posterframe.jpg" />
+				<h6>Announcement Trailer</h6>
+		</a>
+
+		<!-- RELEASE: Change YouTube URLs below -->
+		<a class="col_4" data-fancybox href="https://www.youtube.com/watch?v=LTLotwKpLgk">
+				<img class="desktop" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer1-thumb.jpg" />
+				<img class="mobile" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer1-thumb-mobile.jpg" />
+				<h6>Gameplay Video 1</h6>
+		</a>
+		<a class="col_4" data-fancybox href="https://www.youtube.com/watch?v=nFjtVmka54E">
+				<img class="desktop" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer2-thumb.jpg" />
+				<img class="mobile" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer2-thumb-mobile.jpg" />
+				<h6>Gameplay Video 2</h6>
+		</a>
+		<a class="col_4" data-fancybox href="https://www.youtube.com/watch?v=Qspam8ftpIc">
+				<img class="desktop" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer3-thumb.jpg" />
+				<img class="mobile" src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/trailer3-thumb-mobile.jpg" />
+				<h6>Gameplay Video 3</h6>
+		</a>
+	</section>
+	<section class="row intro">
+		<div class="col_6">
+			<h1 class="big">
+			The fight against the Combine begins			</h1>
+		</div>
+		<div class="col_6">
+			<p>
+				<strong>Set between the events of Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.</strong> <br /><br />The loss of the Seven-Hour War is still fresh. In the shadow of a rising Combine fortress known as the Citadel, residents of City 17 learn to live under the rule of their invaders. But among this scattered population are two of Earth's most resourceful scientists: Dr. Eli Vance and his daughter Alyx, the founders of a fledgling resistance.			</p>
+		</div>
+	</section>
+	<section class="image c0">
+		<div class="carousel">
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_11.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_11a.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_10.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_10.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_3.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_3.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_2.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_2.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_1.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_1.jpg" /></a>
+		</div>
+		<div class="controls">
+			<div class="leftarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+			<div class="dots"></div>
+			<div class="rightarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+		</div>
+	</section>
+	<section class="row intro">
+		<div class="col_6">
+			<h1>
+				You are Alyx Vance, and you’re about to spark a revolution			</h1>
+		</div>
+		<div class="col_6">
+			<p>
+				You and your father were relocated to City 17.  In the years since, you've continued your clandestine scientific activity—performing critical research, and building invaluable tools for the few humans brave enough to defy the Combine.<br><br>Every day you learn more about your enemy, and every day you work toward finding a weakness.			</p>
+		</div>
+	</section>
+	<section class="image c1">
+		<div class="carousel">
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_12.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_12.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_4.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_4.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_8.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_8.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_5.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_5.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_0.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_0.jpg" /></a>
+		</div>
+		<div class="controls">
+			<div class="leftarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+			<div class="dots"></div>
+			<div class="rightarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+		</div>
+	</section>
+	<section class="row intro">
+		<div class="col_6">
+			<h1>
+				A full-length game built from the ground up for virtual reality			</h1>
+		</div>
+		<div class="col_6">
+			<p>
+				Lean around a broken wall and under a barnacle to make an impossible shot. Rummage through shelves to find a healing syringe and some shotgun shells. Manipulate tools to hack alien interfaces. Tear a headcrab off your face and throw it out the window. VR was built for the kind of gameplay that sits at the heart of Half-Life.<br /><br />Half-Life: Alyx supports a variety of play environments, locomotion methods, and input devices.  However you play, we've got you covered.			</p>
+
+			<div id="vr-more" class="expanded">
+                <h3 id="linkmore">
+                    <span class="mono">+</span> Show More                </h3>
+                <h3 id="linkless">
+                    <span class="mono">-</span> Show Less                </h3>
+            </div>
+			
+		</div>
+	</section>
+
+   <section class="howeveryouplay" id="showmore" name="setup" style="padding-top: 0">
+        <!--<div class="col_12">
+            <h1>
+            However you play, we've got you covered.            </h1>
+        </div>-->
+        <div class="row">
+            <div class="col_3 col_offset_1">
+                <h2>Room setup</h2>
+            </div>
+            <div class="col_8 row">
+                <div class="col_6 vr-diagram roomscale">
+                    <img />
+                    <h3>Roomscale</h3>
+                </div>
+                <div class="col_6 vr-diagram sitting-standing">
+                    <img />
+                    <h3>Sitting & Standing</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col_3 col_offset_1">
+                <h2>Movement</h2>
+            </div>
+            <div class="col_8 row">
+                <div class="col_4 vr-diagram teleport">
+                    <img />
+                    <h3>Teleport</h3>
+                    <p>Fade out at point A, fade in at point B</p>
+                </div>
+                <div class="col_4 vr-diagram shift">
+                    <img />
+                    <h3>Shift</h3>
+                    <p>Smoothly zoom from point A to point B</p>
+                </div>
+                <div class="col_4 vr-diagram continuous">
+                    <img />
+                    <h3>Continuous</h3>
+                    <p>Use analog stick to walk or run</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col_3 col_offset_1">
+                <h2>Controller style</h2>
+            </div>
+            <div class="col_8 row">
+                <div class="col_6 vr-diagram finger-tracking">
+                    <img />
+                    <h3>Finger Tracking</h3>
+                </div>
+                <div class="col_6 vr-diagram trigger-based">
+                    <img />
+                    <h3>Trigger-Based</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+	<section class="image c2">
+		<div class="carousel">
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_6.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_6.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_7.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_7.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_9.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_9.jpg" /></a>
+			<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/screens/halflife_alyx_g.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_g.jpg" /></a>
+		</div>
+		<div class="controls">
+			<div class="leftarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+			<div class="dots"></div>
+			<div class="rightarrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.68 123.78"><g id="Chevron_Right" data-name="Chevron_Right"><polygon points="2.15 1.5 33.88 1.5 56.09 61.89 33.88 122.28 2.15 122.28 24.36 61.89 2.15 1.5" /></g></svg></div>
+		</div>
+	</section>
+	<section class="row vr" id="steamvr" name="steamvr">
+		<div class="col_6">
+			<h1>
+				Play on any SteamVR system			</h1>
+		</div>
+		<div class="col_6">
+			<p>
+			If you have VR hardware that works with a computer, then it works with <a href='https://steamvr.com'>SteamVR</a>.<br><br>If you don't yet own any VR hardware, now's the time. We just released Steam Frame, a lightweight powerful wireless VR headset built for games like Half-Life: Alyx, whether you're streaming from a gaming PC or playing standalone. But the game works great with any SteamVR compatible headset. Check out the different options out there to choose which one is right for you.			</p>
+		</div>
+	</section>
+
+
+
+    <section id="owner" name="owner" class="row alreadyown part1">
+        <div class="col_6">
+            <h1>
+            Own Steam Frame? You get Half-Life: Alyx free.            </h1>
+            <!--<div id="vr-more" class="expanded">
+                <h3 id="linkmore">
+                    <span class="mono">+</span> Show More                </h3>
+                <h3 id="linkless">
+                    <span class="mono">-</span> Show Less                </h3>
+            </div>-->
+        </div>
+    </section>
+    <section class="alreadyown part2">
+        <div class="row">
+            <div class="col_4">
+                <h3>Log into Steam on your Frame</h3>
+                <p>You'll get a notification to redeem your copy of Half-Life: Alyx the first time you log in.</p>
+            </div>
+            <div class="col_4">
+                <h3>...Stream it from your PC</h3>
+                <p>Using the included Steam Frame Wireless Adapter, you can play at the highest quality your PC can deliver.</p>
+            </div>
+            <div class="col_4">
+                <h3>...Or play it completely standalone</h3>
+                <p>Half-Life: Alyx has been updated to run entirely on your Steam Frame, without the need for a host PC.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="learnmore col_12">
+                <a href="https://store.steampowered.com/sale/steamframe">
+                    <button class="buy"><h3>Learn about Steam Frame</h3></button>
+                </a>
+            </div>
+        </div>
+    </section>
+	<section class="community">
+		<div class="row">
+			<div class="col_12">
+				<img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/hammer_editor.jpg" />
+			</div>
+		</div>
+		<div class="row">
+			<div class="col_6">
+				<h1>
+					Community-built environments, available via Steam Workshop				</h1>
+			</div>
+			<div class="col_6">
+				<p>
+					<a href="https://developer.valvesoftware.com/wiki/Half-Life:_Alyx_Workshop_Tools">A set of Source 2 tools</a> for building new levels is included with the game, enabling any player to build and contribute new environments for the community to enjoy. Hammer, Valve’s level authoring tool, has been updated with all of the game's virtual reality gameplay tools and components.				</p>
+				<a href="https://steamcommunity.com/app/546560/workshop/">
+					<button class="buy topmargin">
+					<h3>Explore the Workshop</h3>
+					</button>
+				</a>
+			</div>
+		</div>
+	</section>
+	<section class="soundtrack" id="soundtrack" name="soundtrack">
+		<div class="row">
+			<div class="col_12">
+				<img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_soundtrack.jpg" />
+			</div>
+		</div>
+		<div class="row">
+			<div class="col_6">
+				<h1>
+					Half-Life: Alyx Soundtrack now available to purchase or stream				</h1>
+			</div>
+			<div class="col_6">
+				<p>
+					<strong>The Half-Life Alyx Soundtrack</strong> was released in installments following the launch of the game. All 11 chapters, which follow the chapters of Half-Life: Alyx itself, can be downloaded on Steam Music, and are available to stream and purchase on all major music platforms.				</p>
+				<a href="https://www.half-life.com/en/music">
+					<button class="buy topmargin twoline">
+					<h3>The Music of the<br />Half-Life Series</h3>
+					</button>
+				</a>
+			</div>
+		</div>
+	</section>
+	<section class="image">
+		<a href="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/halflife_alyx_wallpaper.jpg"><img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_concept.jpg" /></a>
+	</section>
+	<section class="row gamefooter">
+		<div class="col_3 col_offset_1 coverart">
+			<img src="https://cdn.akamai.steamstatic.com/half-life.com/images/alyx/alyx_coverart.jpg?v=2" />
+		</div>
+		<div class="col_7 infogrid">
+			<div class="Rtable Rtable--2cols Rtable--collapse">
+				<div class="Rtable-cell Rtable-cell--head twoline">
+				Release Date				</div>
+				<div class="Rtable-cell Rtable-cell--info twoline">
+				March 23, 2020				</div>
+				<div class="Rtable-cell Rtable-cell--head twoline">
+				Created By				</div>
+				<div class="Rtable-cell Rtable-cell--info twoline">
+				Valve				</div>
+				<div class="Rtable-cell Rtable-cell--head twoline">
+				Platforms				</div>
+				<div class="Rtable-cell Rtable-cell--info twoline">
+				Windows (SteamVR)				</div>
+				<div class="Rtable-cell Rtable-cell--head">
+				Engine				</div>
+				<div class="Rtable-cell Rtable-cell--info">
+				Source 2				</div>
+			</div>
+			<!-- TODO: Update link -->
+			<a href="https://store.steampowered.com/app/546560/HalfLife_Alyx/" class="inverted">
+				<button class="buy"><h3>View on Steam</h3></button>
+			</a>
+		</div>
+	</section>
+
+					</div>
+					<footer class="main_footer">
+						<div class="main_footer_inner_wrapper">
+							<ul class="footer_main_nav">
+								<li class="footer_site_nav">
+									<ul>
+										<li class="home">
+											<a href="https://www.half-life.com/en/home"><svg id="halflife-logo-footer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53.35 54.13"><g id="Layer_1-2" data-name="Layer 1"><polygon points="12.32 0 12.32 8.26 19.27 8.26 22.02 15.06 0 51.9 11.27 51.9 26.75 27.79 36.83 54.13 53.35 49.15 50.6 40.63 43.01 43.12 26.34 0 12.32 0" /></g></svg></a>
+										</li>
+										<li>
+											<ul class="footer_game_nav">
+												<li class="halflife">
+													<a href="https://www.half-life.com/en/halflife"><h3>Half-Life</h3></a>
+												</li><li class="halflife2 hl2">
+													<a href="https://www.half-life.com/en/halflife2"><h3>Half-Life 2</h3></a>
+												</li><li class="halflife2 ep1">
+													<a href="https://www.half-life.com/en/episode1"><h3>Episode 1</h3></a>
+												</li><li class="halflife2 ep2">
+													<a href="https://www.half-life.com/en/episode2"><h3>Episode 2</h3></a>
+												</li><li class="alyx">
+													<a href="https://www.half-life.com/en/alyx"><h3>Half-Life: Alyx</h3></a>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</li>
+								<li class="footer_valve_nav_wrapper">
+									<ul class="footer_valve_nav">
+										<li class="valvesoftware">
+											<a href="http://www.valvesoftware.com"><svg version="1.1" id="valve-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 436 121.1" style="enable-background:new 0 0 436 121.1;" xml:space="preserve"><style type="text/css">	.st1{clip-path:url(#SVGID_2_);}</style><polygon class="st0" points="142.6,37 134.8,67.9 151,67.9 "/><g><defs><rect id="SVGID_1_" y="-1.1" width="436" height="124.3"/></defs><clipPath id="SVGID_2_"><use xlink:href="#SVGID_1_"  style="overflow:visible;"/></clipPath><g class="st1"><path class="st0" d="M47.1,24.6l14.1,55.3L75,24.6h15.2L67.9,97.8H54.5L32.7,24.6H47.1z M132.4,24.6h19.7l20.8,73.3h-14.8 l-4.9-18.3h-21.9c0,0-3.8,14.7-4.6,18c-4.4,0.3-15.1,0-15.1,0L132.4,24.6z M208.4,24.6h14.4v60.9h30.7v12.3h-45.1L208.4,24.6z M285.9,24.6L300,79.2l13.7-54.6h14.8l-22.2,73.3h-13l-22.2-73.3L285.9,24.6z M389.5,24.6v9.5h-19.7v10.6h18v9.5h-18v10.9h19.7 v9.5h-30.7v-50H389.5z M0,123.2h436V-1.1H0"/></g></g></svg></a>
+										</li>
+										<li class="valvemenu">
+											<ul>
+												<li>
+																										<a href="https://help.steampowered.com"><h3>Tech Support</h3></a>
+												</li><li>
+													<a href="https://www.valvesoftware.com/legal/site-terms-of-use"><h3>Site Terms of Use</h3></a>
+												</li><li>
+													<a href="https://store.steampowered.com/privacy_agreement/"><h3>Privacy Policy</h3></a>
+												</li><li>
+													<a href="https://store.steampowered.com/legal"><h3>Legal</h3></a>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</footer>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

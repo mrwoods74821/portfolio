@@ -1,38 +1,28 @@
-// Scroll-driven parallax: layers sink into a stacked deck.
-// Layer i's top edge lands at i*22vh. Each layer travels on its own
-// time window (farther layers dock first) so the deck opens top-down
-// instead of every image crawling over every other one.
+// Parallax lag model from half-life.com/en/alyx: layers sit in a tall
+// in-flow scene and each lags scroll by data-speed%, applied via
+// translateY. speed=-N => translateY = +scrollY*N/100. "fixed" pins the
+// layer to the viewport. A layer with no data-speed scrolls naturally.
 (function () {
-  const layers = Array.from(document.querySelectorAll(".layer"));
+  const scene = document.querySelector(".scene");
+  const layers = Array.from(scene.querySelectorAll(".layer"));
   const hero = document.querySelector(".hero");
-  const BAND_VH = 88 / Math.max(1, layers.length - 1);
-  // start/finish times per layer: sky fixed; farther layers dock first,
-  // closer layers hold their composed spot until it is their turn
-  const START = [0, 0, 0.1, 0.2, 0.55];
-  const FINISH = [0, 0.3, 0.5, 0.8, 1];
-  const maxScroll = () =>
-    Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-
-  // initial top edges, measured before any transform is applied
-  const tops0 = layers.map((el) => el.getBoundingClientRect().top);
+  const params = layers.map((el) => {
+    const s = el.dataset.speed;
+    return s === "fixed" ? null : -parseFloat(s || 0) / 100;
+  });
 
   let ticking = false;
 
   function update() {
     ticking = false;
-    const p = Math.min(1, Math.max(0, window.scrollY / maxScroll()));
-    const vh = window.innerHeight / 100;
+    const sy = window.scrollY;
     layers.forEach((el, i) => {
-      const slot = i * BAND_VH * vh;
-      const start = START[i] !== undefined ? START[i] : 0;
-      const finish = FINISH[i] !== undefined ? FINISH[i] : 1;
-      let local = finish <= start ? 1 : (p - start) / (finish - start);
-      local = Math.min(1, Math.max(0, local));
-      local = local * local * (3 - 2 * local); // smoothstep
-      el.style.setProperty("--ty", ((slot - tops0[i]) * local).toFixed(1) + "px");
+      const k = params[i];
+      const ty = k === null ? Math.max(0, sy - scene.offsetTop) : sy * k;
+      el.style.transform = "translate3d(0, " + ty.toFixed(1) + "px, 0)";
     });
     if (hero) {
-      hero.style.opacity = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.7));
+      hero.style.opacity = Math.max(0, 1 - sy / (window.innerHeight * 0.7));
     }
   }
 
@@ -91,8 +81,6 @@
   window.addEventListener("scroll", function () {
     const y = window.scrollY;
     if (animId !== null) {
-      // glide in progress: a deliberate downward input cancels it,
-      // anything else is the glide's own scroll events
       lastY = y;
       return;
     }

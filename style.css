@@ -1,11 +1,14 @@
 /* ============================================================
-   PARALLAX PORTFOLIO
-   - gray page background behind the scene
-   - all images rendered monochrome (grayscale filter)
+   PARALLAX PORTFOLIO — technique from half-life.com/en/alyx
+   (reference/halflife-alyx/). Design space is 1300px wide, so
+   every offset is designPx / 13 = vw. Layers lag scroll by
+   data-speed in main.js.
+   - gray page background
+   - images rendered monochrome (grayscale filter)
    ============================================================ */
 
 :root {
-  --bg-gray: #7d7d7d;      /* the gray background */
+  --bg-gray: #7d7d7d;
   --ink: #e8e8e8;
 }
 
@@ -20,7 +23,7 @@ body {
   overflow-x: hidden;
 }
 
-/* alias pinned at the very top of the page, above the scene */
+/* alias pinned at the very top of the page */
 .name-mark {
   position: fixed;
   top: 0;
@@ -36,20 +39,18 @@ body {
   text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
 }
 
-/* fixed viewport through which the layers slide */
+/* one tall scene the layers live in
+   (design: wall top 1200 + height 1600 = 2800px) / 13 */
 .scene {
-  position: fixed;
-  inset: 0;
+  position: relative;
+  height: 215vw;
   overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
 }
 
 .layer {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, var(--ty, 0px));
+  left: 0;
+  width: 100%;
   will-change: transform;
 }
 
@@ -60,26 +61,14 @@ body {
   filter: grayscale(100%) contrast(1.08) brightness(1.02);
 }
 
-/* per-layer sizing: every image is scaled up until it COVERS the whole
-   display (width and height), using its aspect ratio so nothing squishes.
-   aspect ratios: city 1.238, structure 1.268, wall 0.881, rubble 1.985 */
-.sky img {
-  width: 100vw;
-  height: 110vh;
-  object-fit: cover;
-}
-.city img      { width: max(100vw, 123.8vh); height: auto; }
-.structure img { width: max(100vw, 126.8vh); height: auto; }
-.wall img      { width: max(100vw, 88.2vh); height: auto; }
-.rubble img    { width: max(100vw, 198.5vh); height: auto; }
-/* ship hangs from the top so it stays in frame at full-screen scale */
-.structure     { bottom: auto; top: -10vh; }
-
-/* content above the scene */
+/* hero rides the top of the scene and fades on scroll */
 .hero {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 100vh;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,8 +92,6 @@ body {
   text-transform: uppercase;
   opacity: 0.7;
 }
-
-.spacer { height: 400vh; }
 
 .end {
   position: relative;
