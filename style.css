@@ -540,3 +540,95 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .rail-track { animation: none; }
 }
+
+/* Playtesting: company logos + video previews */
+.play-note {
+  text-align: center;
+  color: var(--ink);
+  opacity: 0.88;
+  margin: 0 auto 6px;
+  max-width: 780px;
+}
+.logos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.logo-chip {
+  height: 110px;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ececec;
+  border-radius: 14px;
+  padding: 16px 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+.logo-chip:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+.logo-chip img {
+  max-height: 78px;
+  max-width: 210px;
+  width: auto;
+  display: block;
+}
+.logo-chip.dark {
+  background: #15171a;
+}
+.logo-text {
+  color: #1a1c1e;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  max-width: 180px;
+  line-height: 1.3;
+}
+.preview-head {
+  text-align: center;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 46px 0 0;
+}
+.previews {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.previews a {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.33);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+.previews a:hover {
+  transform: scale(1.05);
+}
+.previews img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.previews span {
+  display: block;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
