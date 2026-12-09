@@ -9,20 +9,27 @@
   // main.js chooses the opening view. Must run in <head>, before paint.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
 <header class="name-mark">Mr. Woods</header>
 
-<!-- Artwork layers scroll naturally and each drifts a little with
-     scroll via data-par (translateY = scrollY * data-par). Distant
-     layers drift down more, so they recede; nothing lags or snaps.
-     DOM order = back to front. Offsets are designPx / 13 = vw. -->
+<!-- The artwork collage is restored exactly as designed: five layers
+     at their original offsets inside a fixed 220.4vw art canvas, each
+     drifting with scroll by data-par (clamped in main.js so they only
+     act over the art region). DOM order = back to front. -->
 <section class="scene" aria-hidden="true">
-  <div class="layer sky"       data-par="0.35" style="top: -5.4vw"><img src="assets/layer0-sky.jpg" alt=""></div>
-  <div class="layer structure" data-par="0.26" style="top: 17.4vw"><img src="assets/layer2-structure.png" alt=""></div>
-  <div class="layer city"      data-par="0.18" style="top: 42.8vw"><img src="assets/layer1-city.png" alt=""></div>
+  <div class="art">
+    <div class="layer sky"       data-par="0.35" style="top: -5.4vw"><img src="assets/layer0-sky.jpg" alt=""></div>
+    <div class="layer structure" data-par="0.26" style="top: 17.4vw"><img src="assets/layer2-structure.png" alt=""></div>
+    <div class="layer city"      data-par="0.18" style="top: 42.8vw"><img src="assets/layer1-city.png" alt=""></div>
+    <div class="layer wall"      data-par="0.08" style="top: 92.3vw"><img src="assets/layer3-wall.png" alt=""></div>
+    <div class="layer rubble"><img src="assets/layer4-rubble.png" alt=""></div>
+  </div>
+
+  <p class="credit">Image assets: Half-Life: Alyx &copy; Valve Corporation &middot; Half-Life: Alyx&trade; is a Valve property &middot; Fan site, not affiliated with or endorsed by Valve</p>
+
   <header class="hero">
     <h1>PORTFOLIO</h1>
     <p class="sub">scroll<span class="sub-arrow" aria-hidden="true"></span></p>
@@ -169,21 +176,11 @@
   </main>
 </section>
 
-<!-- ground: the wall and rubble art closes the page. The rubble
-     overlaps the wall by 33.6vw, exactly as in the original collage,
-     so the masked seams still blend and the page ends at the bottom
-     of the rubble image -->
-<div class="ground" aria-hidden="true">
-  <div class="wall"><img src="assets/layer3-wall.png" alt=""></div>
-  <div class="rubble"><img src="assets/layer4-rubble.png" alt=""></div>
-  <p class="credit">Image assets: Half-Life: Alyx &copy; Valve Corporation &middot; Half-Life: Alyx&trade; is a Valve property &middot; Fan site, not affiliated with or endorsed by Valve</p>
-</div>
-
 <div class="hint" aria-hidden="true">
   <span>scroll</span>
   <span class="hint-arrow"></span>
 </div>
 
-<script src="main.js?v=34"></script>
+<script src="main.js?v=37"></script>
 </body>
 </html>

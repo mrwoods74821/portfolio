@@ -19,7 +19,11 @@
   function scrollToStart() {
     if (!userActed) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo(0, Math.max(0, Math.round(max - window.innerHeight * 1.35)));
+      // open on the wall with the rubble below it, exactly as before
+      // the deck existed: the window's bottom sits 40% into the
+      // rubble band (rubble image is 49.7vw tall)
+      const rubble = window.innerWidth * 0.497;
+      window.scrollTo(0, Math.max(0, Math.round(max - rubble * 0.6)));
     }
   }
 
@@ -121,8 +125,12 @@
   function update() {
     ticking = false;
     const sy = window.scrollY;
+    // Parallax acts over the 220.4vw art canvas only, exactly as on
+    // the original short page. Deeper in the deck the layers hold
+    // their final offset instead of sinking through the content.
+    const eff = Math.min(sy, Math.max(0, innerWidth * 2.204 - innerHeight));
     layers.forEach((el, i) => {
-      el.style.transform = "translate3d(0, " + (sy * params[i]).toFixed(1) + "px, 0)";
+      el.style.transform = "translate3d(0, " + (eff * params[i]).toFixed(1) + "px, 0)";
     });
     if (hero) {
       hero.style.opacity = Math.max(0, 1 - sy / (window.innerHeight * 0.7));

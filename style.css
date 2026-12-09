@@ -64,17 +64,33 @@ body {
 .scene {
   position: relative;
   height: auto;
+  min-height: 220.4vw;
   overflow: hidden;
   background: linear-gradient(to bottom,
       var(--bg-gray) 0%,
-      var(--bg-gray) 58%,
+      var(--bg-gray) 52%,
+      #4a4f54 76%,
       var(--deck-bg) 100%);
 }
 
+/* the art canvas keeps the collage's fixed design space (designPx/13
+   = vw) so the original offsets and seams are untouched; the deck
+   flows over it */
+.art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 220.4vw;
+  pointer-events: none;
+}
 .layer {
   position: absolute;
   left: 0;
   width: 100%;
+}
+.art .rubble {
+  bottom: 0;
 }
 
 .layer img {
@@ -171,7 +187,7 @@ body {
 .deck {
   position: relative;
   z-index: 2;
-  padding: 105vh 0 14vh;
+  padding: 100vh 0 9vh;
 }
 .block {
   width: min(1120px, 88vw);
@@ -186,7 +202,7 @@ body {
   text-align: center;
 }
 .block + .block {
-  margin-top: 16vh;
+  margin-top: 13vh;
 }
 .block-title {
   margin: 0 0 1.9rem;
@@ -398,24 +414,10 @@ body {
   .hint-arrow { animation: none; }
 }
 
-/* ground: closes the page with the wall and rubble art. The rubble
-   overlaps the wall by 33.6vw, exactly as in the original collage, so
-   the masked seams blend and the page ends at the bottom of the
-   rubble image */
-.ground {
-  position: relative;
-  z-index: 2;
-  background: var(--deck-bg);
-}
-.ground img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.ground .rubble {
-  position: relative;
-  margin-top: -33.6vw;
-}
+/* the page ends exactly at the bottom of the rubble image: the scene
+   is never shorter than the art canvas (min-height), so the last
+   pixels of the page are the bottom of the collage at any width the
+   deck fits */
 
 /* Valve credit line: overlaid on the shadowed base of the rubble, so
    the page still ends exactly at the bottom image (adds no height) */
