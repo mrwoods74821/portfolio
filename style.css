@@ -185,7 +185,7 @@ body {
   gap: 13vh;
 }
 .block {
-  width: min(1120px, 88vw);
+  width: min(1020px, calc(100vw - 470px));
   margin: 0 auto;
   padding: 2.4rem 2.8rem 2.8rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -461,6 +461,7 @@ body {
    clicking opens the video. */
 .rail {
   position: fixed;
+  z-index: 3;
   top: 10vh;
   bottom: 4vh;
   width: 170px;
@@ -512,6 +513,7 @@ body {
 /* rails need side gutters; drop them on narrow viewports */
 @media (max-width: 1250px) {
   .rail { display: none; }
+  .block { width: min(1120px, 88vw); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rail-track { animation: none; }
