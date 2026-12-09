@@ -111,4 +111,7 @@
   scrollToStart();
   requestAnimationFrame(scrollToStart);
   window.addEventListener("load", scrollToStart);
+  // safety net: late restorations can still land after load on some
+  // browsers; re-anchor once shortly after, only if untouched
+  setTimeout(scrollToStart, 400);
 })();
