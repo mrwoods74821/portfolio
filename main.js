@@ -1,11 +1,15 @@
-// Scroll-driven parallax: layers sink at depth-based rates.
-// Closer layers (larger data-drop) sink faster, so they slide
-// across the layers behind them as the page scrolls.
+// Scroll-driven parallax: layers sink into a stacked deck.
+// Layer i's top edge lands at i*20vh and stops there, so depth order
+// (sky, city, structure, wall, rubble) is preserved at every position.
 (function () {
   const layers = Array.from(document.querySelectorAll(".layer"));
   const hero = document.querySelector(".hero");
+  const BAND_VH = 80 / Math.max(1, layers.length - 1);
   const maxScroll = () =>
     Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+  // initial top edges, measured before any transform is applied
+  const tops0 = layers.map((el) => el.getBoundingClientRect().top);
 
   let ticking = false;
 
@@ -13,10 +17,10 @@
     ticking = false;
     const p = Math.min(1, Math.max(0, window.scrollY / maxScroll()));
     const vh = window.innerHeight / 100;
-    for (const el of layers) {
-      const drop = parseFloat(el.dataset.drop) || 0;
-      el.style.setProperty("--ty", (p * drop * vh).toFixed(1) + "px");
-    }
+    layers.forEach((el, i) => {
+      const target = i * BAND_VH * vh;
+      el.style.setProperty("--ty", ((target - tops0[i]) * p).toFixed(1) + "px");
+    });
     if (hero) {
       hero.style.opacity = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.7));
     }
