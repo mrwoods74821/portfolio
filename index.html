@@ -9,7 +9,7 @@
   // main.js chooses the opening view. Must run in <head>, before paint.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -20,10 +20,10 @@
      layers drift down more, so they recede; nothing lags or snaps.
      DOM order = back to front. Offsets are designPx / 13 = vw. -->
 <section class="scene" aria-hidden="true">
-  <div class="layer sky"       data-par="0.12" style="top: -5.4vw"><img src="assets/layer0-sky.jpg" alt=""></div>
-  <div class="layer structure" data-par="0.08" style="top: 17.4vw"><img src="assets/layer2-structure.png" alt=""></div>
-  <div class="layer city"      data-par="0.05" style="top: 42.8vw"><img src="assets/layer1-city.png" alt=""></div>
-  <div class="layer wall"      data-par="0.02" style="top: 92.3vw"><img src="assets/layer3-wall.png" alt=""></div>
+  <div class="layer sky"       data-par="0.35" style="top: -5.4vw"><img src="assets/layer0-sky.jpg" alt=""></div>
+  <div class="layer structure" data-par="0.26" style="top: 17.4vw"><img src="assets/layer2-structure.png" alt=""></div>
+  <div class="layer city"      data-par="0.18" style="top: 42.8vw"><img src="assets/layer1-city.png" alt=""></div>
+  <div class="layer wall"      data-par="0.08" style="top: 92.3vw"><img src="assets/layer3-wall.png" alt=""></div>
   <div class="layer rubble"><img src="assets/layer4-rubble.png" alt=""></div>
 
   <header class="hero">
@@ -37,6 +37,6 @@
   <span class="hint-arrow"></span>
 </div>
 
-<script src="main.js?v=20"></script>
+<script src="main.js?v=21"></script>
 </body>
 </html>
