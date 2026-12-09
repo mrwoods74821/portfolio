@@ -1,55 +1,10 @@
-// Artwork scrolls naturally; each layer additionally drifts with scroll
-// by its data-par factor (direct mapping, no easing => no drag feeling).
-// The hero fades on scroll and replays its appear effect whenever the
-// page returns to the top.
-(function () {
-  const layers = Array.from(document.querySelectorAll(".layer[data-par]"));
-  const params = layers.map((el) => parseFloat(el.dataset.par) || 0);
-  const hero = document.querySelector(".hero");
-  let ticking = false;
-  let wasAway = false;
-
-  function reveal() {
-    if (!hero) return;
-    hero.classList.remove("reveal");
-    void hero.offsetWidth; // restart the animation
-    hero.classList.add("reveal");
-  }
-
-  function update() {
-    ticking = false;
-    const sy = window.scrollY;
-    layers.forEach((el, i) => {
-      el.style.transform = "translate3d(0, " + (sy * params[i]).toFixed(1) + "px, 0)";
-    });
-    if (hero) {
-      hero.style.opacity = Math.max(0, 1 - sy / (window.innerHeight * 0.7));
-      if (sy > window.innerHeight * 0.5) wasAway = true;
-      else if (wasAway && sy <= 2) {
-        wasAway = false;
-        reveal();
-      }
-    }
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-  reveal(); // play once on load
-  update();
-})();
-
 // The visit opens on the second-to-bottom image (the wall), one
-// viewport above the rubble. The FIRST scroll gesture glides all the
-// way to the top, then this feature switches off for good and
-// scrolling is completely free. The start hint fades on that first
-// gesture and never returns until reload.
+// viewport above the rubble. This block runs FIRST so the opening
+// position exists before any hero/appear logic reads scrollY.
+// The FIRST scroll gesture glides all the way to the top, then this
+// feature switches off for good and scrolling is completely free.
+// The start hint fades on that first gesture and never returns until
+// reload.
 (function () {
   const DURATION_MS = 700;
   let off = false;
@@ -114,4 +69,43 @@
   // safety net: late restorations can still land after load on some
   // browsers; re-anchor once shortly after, only if untouched
   setTimeout(scrollToStart, 400);
+})();
+
+// Artwork scrolls naturally; each layer additionally drifts with scroll
+// by its data-par factor (direct mapping, no easing => no drag feeling).
+// The hero fades on scroll. Its appear effect plays ONCE, on the first
+// arrival at the top of the page, and never again until reload.
+(function () {
+  const layers = Array.from(document.querySelectorAll(".layer[data-par]"));
+  const params = layers.map((el) => parseFloat(el.dataset.par) || 0);
+  const hero = document.querySelector(".hero");
+  let ticking = false;
+  let heroAppeared = false;
+
+  function update() {
+    ticking = false;
+    const sy = window.scrollY;
+    layers.forEach((el, i) => {
+      el.style.transform = "translate3d(0, " + (sy * params[i]).toFixed(1) + "px, 0)";
+    });
+    if (hero) {
+      hero.style.opacity = Math.max(0, 1 - sy / (window.innerHeight * 0.7));
+      if (!heroAppeared && sy <= 2) {
+        // the one-time appear effect, on first arrival at the top
+        heroAppeared = true;
+        hero.classList.add("reveal");
+      }
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
 })();
