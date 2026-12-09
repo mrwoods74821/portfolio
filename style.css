@@ -82,7 +82,7 @@ body {
 .art .rubble {
   /* sits lower than the canvas bottom; the page bottom is placed at
      this image's real bottom (see __fitArt), so nothing clips away */
-  bottom: -6vw;
+  bottom: -8vw;
 }
 
 .layer img {
